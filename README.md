@@ -1,16 +1,81 @@
-# React + Vite
+# Testing Accessibility
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Proyecto base para trabajar accesibilidad y testing en aplicaciones React usando Vite.
 
-Currently, two official plugins are available:
+## Descripción
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Este repositorio contiene una plantilla mínima para desarrollar aplicaciones React con Vite, integrando reglas básicas de ESLint y pruebas de accesibilidad con Playwright y Vitest. Ideal para prácticas de accesibilidad web y testing automatizado.
 
-## React Compiler
+## Requisitos previos
 
-The React Compiler is currently not compatible with SWC. See [this issue](https://github.com/vitejs/vite-plugin-react/issues/428) for tracking the progress.
+- Node.js (versión recomendada: 18+)
+- pnpm (o npm/yarn)
 
-## Expanding the ESLint configuration
+## Instalación
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Clona el repositorio y ejecuta:
+
+```sh
+pnpm install
+```
+
+## Uso
+
+### Desarrollo
+
+Inicia el servidor de desarrollo:
+
+```sh
+pnpm run dev
+```
+
+Abre [http://localhost:5173](http://localhost:5173) en tu navegador.
+
+### Scripts disponibles
+
+- `pnpm run dev`: Servidor de desarrollo con recarga en caliente.
+- `pnpm run build`: Genera la build de producción.
+- `pnpm run preview`: Previsualiza la build de producción.
+- `pnpm run lint`: Ejecuta ESLint para comprobar el código.
+- `pnpm run test`: Ejecuta los tests unitarios con Vitest.
+- `pnpm run test:e2e`: Ejecuta los tests end-to-end con Playwright.
+
+## Testing
+
+- Los tests unitarios y de integración están en la carpeta `test/`.
+- Los tests de accesibilidad con Playwright están en `test/playwright/`.
+- Los componentes principales están en `src/components/`.
+
+## Estructura del proyecto
+
+```
+├── public/
+├── src/
+│   ├── App.jsx
+│   ├── main.jsx
+│   └── components/
+│       ├── Accordion/
+│       │   ├── Accordion.jsx
+│       │   └── Accordion.css
+│       └── Navbar/
+│           └── Navbar.jsx
+├── test/
+│   ├── playwright/
+│   │   └── components/
+│   │       └── Accordion.test.jsx
+│   └── screenread/
+│       └── virtual/
+│           └── components/
+│               └── Accordion.test.jsx
+├── package.json
+├── vite.config.js
+└── README.md
+```
+
+## Recursos útiles
+
+- [Vite](https://vitejs.dev/)
+- [React](https://react.dev/)
+- [Vitest](https://vitest.dev/)
+- [Playwright](https://playwright.dev/)
+- [ESLint](https://eslint.org/)

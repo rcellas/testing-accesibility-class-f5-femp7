@@ -16,17 +16,18 @@ function Accordion() {
 
     return (
         <div className="accordion">
-            <ul className="accordion-controls">
+            <ul className="accordion-controls" aria-label='Accordeon con explicaciones de playwright'>
                 {items.map((item, i) => {
                     const isOpen = openIndex === i
+                    const btnId = `accordion-controls-${i+1}`
                     return (
                         <li key={item.id}>
                             <h3>
-                                <button onClick={() => toggle(i)}>
+                                <button onClick={() => toggle(i)} aria-expanded={isOpen} aria-controls={item.id} id={btnId}>
                                     {item.title}
                                 </button>
                             </h3>
-                            <div id={item.id}>
+                            <div id={item.id} role='region' aria-labelledby={btnId} aria-hidden={!isOpen}>
                                 <p>{item.body}</p>
                             </div>
                         </li>
